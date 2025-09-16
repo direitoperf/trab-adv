@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLT – Dobelin, Lima & Tavares Advocacia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores e fontes */
+        :root {
+            --azul-marinho: #0B1D39;
+            --dourado: #D4AF37;
+            --branco: #FFFFFF;
+            --cinza-claro: #f5f5f5;
+            --cinza-escuro: #333333;
+            --fonte-titulo: 'Playfair Display', serif;
+            --fonte-texto: 'Open Sans', sans-serif;
+        }
+
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+            background-color: var(--branco);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--fonte-titulo);
+            color: var(--azul-marinho);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--dourado);
+            color: var(--azul-marinho);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--azul-marinho);
+            color: var(--dourado);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--dourado);
+            color: var(--dourado);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--dourado);
+            color: var(--azul-marinho);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--dourado);
+            margin: 15px auto 0;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: var(--azul-marinho);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            color: var(--dourado);
+            font-family: var(--fonte-titulo);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--dourado);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: var(--branco);
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(11, 29, 57, 0.8), rgba(11, 29, 57, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%230B1D39" width="100" height="100"/><path fill="%23D4AF37" opacity="0.2" d="M0 0L100 100M100 0L0 100" stroke-width="0.5"/></svg>');
+            color: var(--branco);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--branco);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Quem Somos */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: var(--cinza-claro);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image i {
+            font-size: 5rem;
+            color: var(--dourado);
+        }
+
+        .mission-vision-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .mvv-item {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--cinza-claro);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .mvv-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .mvv-item i {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        .mvv-item h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Áreas de Atuação */
+        .practice-areas {
+            background-color: var(--cinza-claro);
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .area-card {
+            background-color: var(--branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .area-icon {
+            background-color: var(--azul-marinho);
+            color: var(--dourado);
+            font-size: 2rem;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .area-content {
+            padding: 25px;
+        }
+
+        .area-content h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Equipe */
+        .team-section {
+            text-align: center;
+        }
+        
+        .team-category {
+            margin-bottom: 50px;
+        }
+        
+        .team-category h3 {
+            font-size: 1.8rem;
+            color: var(--dourado);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--azul-marinho);
+            display: inline-block;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .team-member {
+            background-color: var(--branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 250px;
+            background-color: var(--cinza-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dourado);
+        }
+
+        .team-img i {
+            font-size: 5rem;
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .team-role {
+            color: var(--dourado);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .team-oab {
+            color: var(--azul-marinho);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Diferenciais */
+        .diferenciais {
+            background-color: var(--azul-marinho);
+            color: var(--branco);
+        }
+
+        .diferenciais .section-title {
+            color: var(--branco);
+        }
+
+        .diferenciais .section-title:after {
+            background-color: var(--dourado);
+        }
+
+        .diffs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .diff-item {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .diff-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .diff-item i {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        /* Blog/Notícias */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: var(--branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            background-color: var(--cinza-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dourado);
+        }
+
+        .blog-img i {
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-date {
+            color: var(--dourado);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-content h3 {
+            margin-bottom: 15px;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .faq-question {
+            font-family: var(--fonte-titulo);
+            font-size: 1.2rem;
+            color: var(--azul-marinho);
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: var(--cinza-escuro);
+            padding: 10px 0;
+            display: none;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        /* Contato */
+        .contact {
+            background-color: var(--cinza-claro);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail i {
+            color: var(--dourado);
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--fonte-texto);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--azul-marinho);
+            color: var(--branco);
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            color: var(--dourado);
+            font-family: var(--fonte-titulo);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            color: var(--branco);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--dourado);
+        }
+
+        .footer-links h4 {
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--branco);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--dourado);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .mission-vision-values {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--azul-marinho);
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-text">DLT Advocacia</span>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#quem-somos">Quem Somos</a></li>
+                    <li><a href="#areas-atuacao">Áreas de Atuação</a></li>
+                    <li><a href="#equipe">Equipe</a></li>
+                    <li><a href="#diferenciais">Diferenciais</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>DLT – Dobelin, Lima & Tavares Advocacia</h1>
+            <p>Excelência, ética e resultados na defesa dos seus direitos.</p>
+            <div class="hero-buttons">
+                <a href="#contato" class="btn">Agende uma consulta</a>
+                <a href="#areas-atuacao" class="btn btn-outline">Nossas especialidades</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Somos -->
+    <section id="quem-somos">
+        <div class="container">
+            <h2 class="section-title">Quem Somos</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>O DLT é um escritório fundado por profissionais que aliam experiência, inovação e comprometimento. Nossa atuação é pautada pela ética, responsabilidade e dedicação integral a cada cliente. Acreditamos em soluções jurídicas sólidas e no atendimento humanizado, que compreende a realidade de quem nos procura.</p>
+                    <p>Fundado em 2010, nosso escritório já atendeu mais de 2.000 casos com excelência e dedicação, conquistando a confiança de clientes em todo o território nacional.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+            </div>
+
+            <div class="mission-vision-values">
+                <div class="mvv-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Missão</h3>
+                    <p>Oferecer soluções jurídicas eficientes e personalizadas, garantindo os direitos e interesses de nossos clientes com excelência, ética e comprometimento.</p>
+                </div>
+                <div class="mvv-item">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visão</h3>
+                    <p>Ser referência em advocacia consultiva e contenciosa, reconhecida pela qualidade do atendimento e excelência dos resultados.</p>
+                </div>
+                <div class="mvv-item">
+                    <i class="fas fa-gem"></i>
+                    <h3>Valores</h3>
+                    <p>Ética, transparência, excelência técnica, inovação, responsabilidade social e compromisso com os clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áreas de Atuação -->
+    <section id="areas-atuacao" class="practice-areas">
+        <div class="container">
+            <h2 class="section-title">Áreas de Atuação</h2>
+            <div class="areas-grid">
+                <div class="area-card">
+                    <div class="area-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="area-content">
+                        <h3>Direito Civil</h3>
+                        <p>Atuação em questões relacionadas a direitos e obrigações de ordem civil, incluindo responsabilidade civil, contratos, obrigações e direitos do consumidor.</p>
+                    </div>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="area-content">
+                        <h3>Direito de Família e Sucessões</h3>
+                        <p>Atendimento especializado em divórcio, guarda de filhos, pensão alimentícia, inventário, partilha de bens e planejamento sucessório.</p>
+                    </div>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="area-content">
+                        <h3>Direito Trabalhista</h3>
+                        <p>Defesa dos direitos dos trabalhadores e assessoria empresarial na esfera trabalhista, incluindo processos, acordos e consultoria preventiva.</p>
+                    </div>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="area-content">
+                        <h3>Direito Empresarial</h3>
+                        <p>Assessoria jurídica completa para empresas,包括 contratos, recuperação judicial, fusões, aquisições e compliance.</p>
+                    </div>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="area-content">
+                        <h3>Direito Tributário</h3>
+                        <p>Atuação em questões fiscais e tributárias, planejamento tributário, defesa em execuções fiscais e recuperação de créditos.</p>
+                    </div>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="area-content">
+                        <h3>Direito Previdenciário</h3>
+                        <p>Assessoria em aposentadorias, revisões de benefícios, auxílio-doença, LOAS e demais questões previdenciárias.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe -->
+    <section id="equipe">
+        <div class="container">
+            <h2 class="section-title">Nossa Equipe</h2>
+            
+            <div class="team-section">
+                <div class="team-category">
+                    <h3>Sócios</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Aline Rodrigues Lima</h3>
+                                <p class="team-role">Sócia Fundadora</p>
+                                <p class="team-oab">OAB/SP 123.456</p>
+                                <p>Especialista em Direito Civil e Empresarial com mais de 15 anos de experiência.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Jakeline Dobelin Teixeira Marques</h3>
+                                <p class="team-role">Sócia Fundadora</p>
+                                <p class="team-oab">OAB/SP 234.567</p>
+                                <p>Especialista em Direito de Família e Sucessões. Mestra em Direito pela UNASP - SP.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Edite Jardim Dias Tavares</h3>
+                                <p class="team-role">Sócia Fundadora</p>
+                                <p class="team-oab">OAB/SP 345.678</p>
+                                <p>Especialista em Direito Trabalhista e Previdenciário. Formada pela UNASP com pós-graduação na FGV.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-category">
+                    <h3>Advogados Seniores</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Ana Luiza Corte Nakamoto</h3>
+                                <p class="team-role">Advogada Sênior</p>
+                                <p class="team-oab">OAB/SP 456.789</p>
+                                <p>Especialista em Direito Tributário và Empresarial. Mestre em Direito pela UNASP.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Brenda Lima Toledo Paes</h3>
+                                <p class="team-role">Advogada Sênior</p>
+                                <p class="team-oab">OAB/SP 567.890</p>
+                                <p>Especialista em Direito Civil e Contratual. Com mais de 10 anos de experiência.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Marlene Fragoso Sumbi</h3>
+                                <p class="team-role">Advogada Sênior</p>
+                                <p class="team-oab">OAB/SP 678.901</p>
+                                <p>Especialista em Direito de Família e Sucessões. Atua há 12 anos na área.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-category">
+                    <h3>Advogados Plenos</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Cássia Matiuc de Oliveira</h3>
+                                <p class="team-role">Advogada Plena</p>
+                                <p class="team-oab">OAB/SP 789.012</p>
+                                <p>Especialista em Direito Imobiliário e Regularização de Propriedades.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Ana Julya Fonseca</h3>
+                                <p class="team-role">Advogada Plena</p>
+                                <p class="team-oab">OAB/SP 890.123</p>
+                                <p>Especialista em Direito Digital e Proteção de Dados.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Giovanna Cristina Muneratti Leite</h3>
+                                <p class="team-role">Advogada Plena</p>
+                                <p class="team-oab">OAB/SP 901.234</p>
+                                <p>Especialista em Direito Ambiental e Sustentabilidade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-category">
+                    <h3>Advogados Juniores</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Stefany Matiuc de Oliveira</h3>
+                                <p class="team-role">Advogada Júnior</p>
+                                <p class="team-oab">OAB/SP 012.345</p>
+                                <p>Atuação em Direito Civil e Direito do Consumidor.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Catherine Galdino</h3>
+                                <p class="team-role">Advogada Júnior</p>
+                                <p class="team-oab">OAB/SP 123.456</p>
+                                <p>Especialista em Direito de Família e Sucessões.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Maria Eduarda Bueno</h3>
+                                <p class="team-role">Advogada Júnior</p>
+                                <p class="team-oab">OAB/SP 234.567</p>
+                                <p>Atuação em Direito Trabalhista e Previdenciário.</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Manuella Camargo de Jesus</h3>
+                                <p class="team-role">Advogada Júnior</p>
+                                <p class="team-oab">OAB/SP 345.678</p>
+                                <p>Especialista em Direito Empresarial e Contratual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-category">
+                    <h3>Estagiários</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Ryan Pereira da Fonseca</h3>
+                                <p class="team-role">Estagiário de Direito</p>
+                                <p>2º semestre - UNASP</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Lívia Isabelle Francisco</h3>
+                                <p class="team-role">Estagiária de Direito</p>
+                                <p>2º semestre - UNASP</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Célio Cavalcanti Barboza</h3>
+                                <p class="team-role">Estagiário de Direito</p>
+                                <p>2º semestre - UNASP</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Matheus Teruhiko Watanabe Silva</h3>
+                                <p class="team-role">Estagiário de Direito</p>
+                                <p>2º semestre - UNASP</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Igor Cardoso Belarmino</h3>
+                                <p class="team-role">Estagiário de Direito</p>
+                                <p>2º semestre - UNASP</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-img">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="team-info">
+                                <h3>Raul Siqueira Baumgartner</h3>
+                                <p class="team-role">Estagiário de Direito</p>
+                                <p>2º semestre - UNASP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="diferenciais">
+        <div class="container">
+            <h2 class="section-title">Nossos Diferenciais</h2>
+            <div class="diffs-grid">
+                <div class="diff-item">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Atendimento Personalizado</h3>
+                    <p>Cada cliente recebe atenção individualizada e soluções específicas para seu caso.</p>
+                </div>
+                <div class="diff-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Estratégias Inovadoras</h3>
+                    <p>Utilizamos as mais modernas ferramentas jurídicas para alcançar os melhores resultados.</p>
+                </div>
+                <div class="diff-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Transparência Total</h3>
+                    <p>Mantemos nossos clients informados sobre cada etapa de seus processos.</p>
+                </div>
+                <div class="diff-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Equipe Multidisciplinar</h3>
+                    <p>Contamos com especialistas em diversas áreas do direito para atender todas as necessidades.</p>
+                </div>
+                <div class="diff-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Atualização Constante</h3>
+                    <p>Nossa equipe mantém-se permanentemente atualizada sobre mudanças na legislação.</p>
+                </div>
+                <div class="diff-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Resultados Comprovados</h3>
+                    <p>Alta taxa de sucesso em nossos casos, com histórico de clientes satisfeitos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/Notícias -->
+    <section id="blog">
+        <div class="container">
+            <h2 class="section-title">Blog & Notícias</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="blog-content">
+                        <p class="blog-date">15 de Agosto, 2023</p>
+                        <h3>Mudanças na Legislação Trabalhista: O que você precisa saber</h3>
+                        <p>Confira as principais alterações na CLT que podem afetar trabalhadores e empregadores.</p>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Leia mais</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="blog-content">
+                        <p class="blog-date">2 de Agosto, 2023</p>
+                        <h3>Direito Digital: Proteção de Dados no Ambiente Corporativo</h3>
+                        <p>Como a LGPD impacta as empresas e quais medidas devem ser tomadas para adequação.</p>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Leia mais</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="blog-content">
+                        <p class="blog-date">25 de Julho, 2023</p>
+                        <h3>Planejamento Sucessório: Por que é importante?</h3>
+                        <p>Entenda a importância do planejamento sucessório para proteger seu patrimônio e sua família.</p>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Leia mais</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn">Ver todas as publicações</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como agendar uma consulta?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Você pode agendar uma consulta entrando em contato conosco por telefone, e-mail ou através do formulário em nosso site. Nossa equipe entrará em contato para confirmar o horário e fornecer todas as informações necessárias.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quais são os honorários advocatícios?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nossos honorários variam de acordo com a complexidade do caso e a área do direito. Após a primeira consulta, fornecemos uma proposta detalhada com a previsão de honorários e custos, sem compromisso.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>O escritório atende casos em outras cidades ou estados?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim, atendemos clientes em todo o território nacional. Com o uso de tecnologia e uma rede de correspondentes, podemos representar clientes independentemente de sua localização.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quanto tempo leva para resolver um processo?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O tempo de resolução varia conforme a complexidade do caso, a área do direito e a agilidade do Judiciário. Durante a primeira consulta, podemos fornecer uma estimativa com base em casos similares.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>O escritório faz atendimento online?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim, realizamos atendimentos online através de videoconferência para maior comodidade e segurança de nossos clientes, especialmente para aqueles que residem em outras cidades ou preferem não se deslocar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informações de Contato</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Endereço:</strong></p>
+                            <p>Av. Presidente Vargas, 1234, Centro</p>
+                            <p>Porto Alegre - RS, 90000-000</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p><strong>Telefone:</strong></p>
+                            <p>(51) 3333-9999</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <p><strong>E-mail:</strong></p>
+                            <p>contato@dltadvocacia.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p><strong>Horário de Funcionamento:</strong></p>
+                            <p>Segunda a Sexta: 8h às 18h</p>
+                            <p>Sábado: 9h às 12h (com agendamento)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envie uma Mensagem</h3>
+                    <form>
+                        <input type="text" placeholder="Seu nome completo" required>
+                        <input type="email" placeholder="Seu e-mail" required>
+                        <input type="tel" placeholder="Seu telefone">
+                        <select required>
+                            <option value="" disabled selected>Selecione o assunto</option>
+                            <option value="civil">Direito Civil</option>
+                            <option value="familia">Direito de Família</option>
+                            <option value="trabalhista">Direito Trabalhista</option>
+                            <option value="empresarial">Direito Empresarial</option>
+                            <option value="tributario">Direito Tributário</option>
+                            <option value="previdenciario">Direito Previdenciário</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                        <textarea placeholder="Sua mensagem" required></textarea>
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <h3 class="footer-logo">DLT Advocacia</h3>
+                    <p>Excelência, ética e resultados na defesa dos seus direitos. Um escritório comprometido com soluções jurídicas eficientes e personalizadas.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Áreas de Atuação</h4>
+                    <ul>
+                        <li><a href="#">Direito Civil</a></li>
+                        <li><a href="#">Direito de Família</a></li>
+                        <li><a href="#">Direito Trabalhista</a></li>
+                        <li><a href="#">Direito Empresarial</a></li>
+                        <li><a href="#">Direito Tributário</a></li>
+                        <li><a href="#">Direito Previdenciário</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#quem-somos">Quem Somos</a></li>
+                        <li><a href="#areas-atuacao">Áreas de Atuação</a></li>
+                        <li><a href="#equipe">Equipe</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Ana Fonseca. Website desenvolvido apenas para fins institucionais - Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('show');
+                
+                const icon = question.querySelector('i');
+                if (answer.classList.contains('show')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+
+        // Smooth Scrolling para links de navegação
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Fechar menu mobile após clicar em um link
+                document.querySelector('nav ul').classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
